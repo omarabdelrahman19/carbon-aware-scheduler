@@ -1,0 +1,10 @@
+metric,value
+Trained Seasonal LightGBM Models,20
+Total Training Time (s),7.74
+Mean Time per Model (s),0.387
+Median Single-Sample Inference (ms),0.0418
+CPU Power Upper Bound (W),65.0
+Year-2 Mean Grid Intensity (gCO2/kWh),129.17
+Training CO2 Upper Bound (gCO2),0.0180
+Annual Inference CO2 Upper Bound (gCO2),0.0085
+Total Annual ML CO2 Upper Bound (gCO2),0.0266

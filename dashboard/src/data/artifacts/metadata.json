@@ -1,0 +1,730 @@
+{
+  "dataset_window": {
+    "start_utc": "2024-01-01T00:00Z",
+    "end_utc": "2026-01-01T00:00Z",
+    "chunk_count": 53,
+    "processed_row_count": 35088
+  },
+  "processed_parquet_sha256": "96f648ef85f832cb4f5306ec48fe116f2d4d964c43ff7e8cc1317a6681fba1a1",
+  "gap_audit": {
+    "window_start_utc": "2024-01-01T00:00Z",
+    "window_end_utc": "2026-01-01T00:00Z",
+    "interval_minutes": 30,
+    "total_expected_slots": 35088,
+    "observed_actual_count": 35057,
+    "missing_actual_count": 31,
+    "missing_actual_pct": 0.088349,
+    "raw_null_actual_count": 0,
+    "missing_timestamp_count": 31,
+    "missing_official_forecast_count": 74,
+    "missing_official_forecast_pct": 0.210898,
+    "gap_count": 1,
+    "max_gap_slots": 31,
+    "max_gap_hours": 15.5,
+    "mean_gap_slots": 31.0,
+    "gap_length_histogram": {
+      "1": 0,
+      "2": 0,
+      "3_to_6": 0,
+      "gt_6": 1
+    },
+    "longest_gaps": [
+      {
+        "start_utc": "2024-06-11T23:00Z",
+        "end_utc": "2024-06-12T14:00Z",
+        "length_slots": 31,
+        "length_hours": 15.5
+      }
+    ]
+  },
+  "splits_summary": {
+    "year1_primary": {
+      "train_start_utc": "2024-01-08T00:00Z",
+      "val_start_utc": "2024-11-01T00:00Z",
+      "val_end_utc": "2025-01-01T00:00Z",
+      "test_start_utc": null,
+      "test_end_utc": null,
+      "horizons": {
+        "1h": {
+          "train": {
+            "row_count": 14271,
+            "min_ts_utc": "2024-01-08T00:00Z",
+            "max_ts_utc": "2024-10-31T22:30Z",
+            "min_target_ts_utc": "2024-01-08T01:00Z",
+            "max_target_ts_utc": "2024-10-31T23:30Z"
+          },
+          "val": {
+            "row_count": 2926,
+            "min_ts_utc": "2024-11-01T00:00Z",
+            "max_ts_utc": "2024-12-31T22:30Z",
+            "min_target_ts_utc": "2024-11-01T01:00Z",
+            "max_target_ts_utc": "2024-12-31T23:30Z"
+          },
+          "test": {
+            "row_count": 0,
+            "min_ts_utc": null,
+            "max_ts_utc": null,
+            "min_target_ts_utc": null,
+            "max_target_ts_utc": null
+          }
+        },
+        "3h": {
+          "train": {
+            "row_count": 14267,
+            "min_ts_utc": "2024-01-08T00:00Z",
+            "max_ts_utc": "2024-10-31T20:30Z",
+            "min_target_ts_utc": "2024-01-08T03:00Z",
+            "max_target_ts_utc": "2024-10-31T23:30Z"
+          },
+          "val": {
+            "row_count": 2922,
+            "min_ts_utc": "2024-11-01T00:00Z",
+            "max_ts_utc": "2024-12-31T20:30Z",
+            "min_target_ts_utc": "2024-11-01T03:00Z",
+            "max_target_ts_utc": "2024-12-31T23:30Z"
+          },
+          "test": {
+            "row_count": 0,
+            "min_ts_utc": null,
+            "max_ts_utc": null,
+            "min_target_ts_utc": null,
+            "max_target_ts_utc": null
+          }
+        },
+        "6h": {
+          "train": {
+            "row_count": 14261,
+            "min_ts_utc": "2024-01-08T00:00Z",
+            "max_ts_utc": "2024-10-31T17:30Z",
+            "min_target_ts_utc": "2024-01-08T06:00Z",
+            "max_target_ts_utc": "2024-10-31T23:30Z"
+          },
+          "val": {
+            "row_count": 2916,
+            "min_ts_utc": "2024-11-01T00:00Z",
+            "max_ts_utc": "2024-12-31T17:30Z",
+            "min_target_ts_utc": "2024-11-01T06:00Z",
+            "max_target_ts_utc": "2024-12-31T23:30Z"
+          },
+          "test": {
+            "row_count": 0,
+            "min_ts_utc": null,
+            "max_ts_utc": null,
+            "min_target_ts_utc": null,
+            "max_target_ts_utc": null
+          }
+        },
+        "12h": {
+          "train": {
+            "row_count": 14249,
+            "min_ts_utc": "2024-01-08T00:00Z",
+            "max_ts_utc": "2024-10-31T11:30Z",
+            "min_target_ts_utc": "2024-01-08T12:00Z",
+            "max_target_ts_utc": "2024-10-31T23:30Z"
+          },
+          "val": {
+            "row_count": 2904,
+            "min_ts_utc": "2024-11-01T00:00Z",
+            "max_ts_utc": "2024-12-31T11:30Z",
+            "min_target_ts_utc": "2024-11-01T12:00Z",
+            "max_target_ts_utc": "2024-12-31T23:30Z"
+          },
+          "test": {
+            "row_count": 0,
+            "min_ts_utc": null,
+            "max_ts_utc": null,
+            "min_target_ts_utc": null,
+            "max_target_ts_utc": null
+          }
+        },
+        "24h": {
+          "train": {
+            "row_count": 14225,
+            "min_ts_utc": "2024-01-08T00:00Z",
+            "max_ts_utc": "2024-10-30T23:30Z",
+            "min_target_ts_utc": "2024-01-09T00:00Z",
+            "max_target_ts_utc": "2024-10-31T23:30Z"
+          },
+          "val": {
+            "row_count": 2880,
+            "min_ts_utc": "2024-11-01T00:00Z",
+            "max_ts_utc": "2024-12-30T23:30Z",
+            "min_target_ts_utc": "2024-11-02T00:00Z",
+            "max_target_ts_utc": "2024-12-31T23:30Z"
+          },
+          "test": {
+            "row_count": 0,
+            "min_ts_utc": null,
+            "max_ts_utc": null,
+            "min_target_ts_utc": null,
+            "max_target_ts_utc": null
+          }
+        }
+      }
+    },
+    "Q1_Winter": {
+      "train_start_utc": "2024-01-08T00:00Z",
+      "val_start_utc": "2024-11-02T00:00Z",
+      "val_end_utc": "2025-01-01T00:00Z",
+      "test_start_utc": "2025-01-01T00:00Z",
+      "test_end_utc": "2025-04-01T00:00Z",
+      "horizons": {
+        "1h": {
+          "train": {
+            "row_count": 14319,
+            "min_ts_utc": "2024-01-08T00:00Z",
+            "max_ts_utc": "2024-11-01T22:30Z",
+            "min_target_ts_utc": "2024-01-08T01:00Z",
+            "max_target_ts_utc": "2024-11-01T23:30Z"
+          },
+          "val": {
+            "row_count": 2878,
+            "min_ts_utc": "2024-11-02T00:00Z",
+            "max_ts_utc": "2024-12-31T22:30Z",
+            "min_target_ts_utc": "2024-11-02T01:00Z",
+            "max_target_ts_utc": "2024-12-31T23:30Z"
+          },
+          "test": {
+            "row_count": 4320,
+            "min_ts_utc": "2025-01-01T00:00Z",
+            "max_ts_utc": "2025-03-31T23:30Z",
+            "min_target_ts_utc": "2025-01-01T01:00Z",
+            "max_target_ts_utc": "2025-04-01T00:30Z"
+          }
+        },
+        "3h": {
+          "train": {
+            "row_count": 14315,
+            "min_ts_utc": "2024-01-08T00:00Z",
+            "max_ts_utc": "2024-11-01T20:30Z",
+            "min_target_ts_utc": "2024-01-08T03:00Z",
+            "max_target_ts_utc": "2024-11-01T23:30Z"
+          },
+          "val": {
+            "row_count": 2874,
+            "min_ts_utc": "2024-11-02T00:00Z",
+            "max_ts_utc": "2024-12-31T20:30Z",
+            "min_target_ts_utc": "2024-11-02T03:00Z",
+            "max_target_ts_utc": "2024-12-31T23:30Z"
+          },
+          "test": {
+            "row_count": 4320,
+            "min_ts_utc": "2025-01-01T00:00Z",
+            "max_ts_utc": "2025-03-31T23:30Z",
+            "min_target_ts_utc": "2025-01-01T03:00Z",
+            "max_target_ts_utc": "2025-04-01T02:30Z"
+          }
+        },
+        "6h": {
+          "train": {
+            "row_count": 14309,
+            "min_ts_utc": "2024-01-08T00:00Z",
+            "max_ts_utc": "2024-11-01T17:30Z",
+            "min_target_ts_utc": "2024-01-08T06:00Z",
+            "max_target_ts_utc": "2024-11-01T23:30Z"
+          },
+          "val": {
+            "row_count": 2868,
+            "min_ts_utc": "2024-11-02T00:00Z",
+            "max_ts_utc": "2024-12-31T17:30Z",
+            "min_target_ts_utc": "2024-11-02T06:00Z",
+            "max_target_ts_utc": "2024-12-31T23:30Z"
+          },
+          "test": {
+            "row_count": 4320,
+            "min_ts_utc": "2025-01-01T00:00Z",
+            "max_ts_utc": "2025-03-31T23:30Z",
+            "min_target_ts_utc": "2025-01-01T06:00Z",
+            "max_target_ts_utc": "2025-04-01T05:30Z"
+          }
+        },
+        "12h": {
+          "train": {
+            "row_count": 14297,
+            "min_ts_utc": "2024-01-08T00:00Z",
+            "max_ts_utc": "2024-11-01T11:30Z",
+            "min_target_ts_utc": "2024-01-08T12:00Z",
+            "max_target_ts_utc": "2024-11-01T23:30Z"
+          },
+          "val": {
+            "row_count": 2856,
+            "min_ts_utc": "2024-11-02T00:00Z",
+            "max_ts_utc": "2024-12-31T11:30Z",
+            "min_target_ts_utc": "2024-11-02T12:00Z",
+            "max_target_ts_utc": "2024-12-31T23:30Z"
+          },
+          "test": {
+            "row_count": 4320,
+            "min_ts_utc": "2025-01-01T00:00Z",
+            "max_ts_utc": "2025-03-31T23:30Z",
+            "min_target_ts_utc": "2025-01-01T12:00Z",
+            "max_target_ts_utc": "2025-04-01T11:30Z"
+          }
+        },
+        "24h": {
+          "train": {
+            "row_count": 14273,
+            "min_ts_utc": "2024-01-08T00:00Z",
+            "max_ts_utc": "2024-10-31T23:30Z",
+            "min_target_ts_utc": "2024-01-09T00:00Z",
+            "max_target_ts_utc": "2024-11-01T23:30Z"
+          },
+          "val": {
+            "row_count": 2832,
+            "min_ts_utc": "2024-11-02T00:00Z",
+            "max_ts_utc": "2024-12-30T23:30Z",
+            "min_target_ts_utc": "2024-11-03T00:00Z",
+            "max_target_ts_utc": "2024-12-31T23:30Z"
+          },
+          "test": {
+            "row_count": 4320,
+            "min_ts_utc": "2025-01-01T00:00Z",
+            "max_ts_utc": "2025-03-31T23:30Z",
+            "min_target_ts_utc": "2025-01-02T00:00Z",
+            "max_target_ts_utc": "2025-04-01T23:30Z"
+          }
+        }
+      }
+    },
+    "Q2_Spring": {
+      "train_start_utc": "2024-01-08T00:00Z",
+      "val_start_utc": "2025-01-31T00:00Z",
+      "val_end_utc": "2025-04-01T00:00Z",
+      "test_start_utc": "2025-04-01T00:00Z",
+      "test_end_utc": "2025-07-01T00:00Z",
+      "horizons": {
+        "1h": {
+          "train": {
+            "row_count": 18639,
+            "min_ts_utc": "2024-01-08T00:00Z",
+            "max_ts_utc": "2025-01-30T22:30Z",
+            "min_target_ts_utc": "2024-01-08T01:00Z",
+            "max_target_ts_utc": "2025-01-30T23:30Z"
+          },
+          "val": {
+            "row_count": 2878,
+            "min_ts_utc": "2025-01-31T00:00Z",
+            "max_ts_utc": "2025-03-31T22:30Z",
+            "min_target_ts_utc": "2025-01-31T01:00Z",
+            "max_target_ts_utc": "2025-03-31T23:30Z"
+          },
+          "test": {
+            "row_count": 4368,
+            "min_ts_utc": "2025-04-01T00:00Z",
+            "max_ts_utc": "2025-06-30T23:30Z",
+            "min_target_ts_utc": "2025-04-01T01:00Z",
+            "max_target_ts_utc": "2025-07-01T00:30Z"
+          }
+        },
+        "3h": {
+          "train": {
+            "row_count": 18635,
+            "min_ts_utc": "2024-01-08T00:00Z",
+            "max_ts_utc": "2025-01-30T20:30Z",
+            "min_target_ts_utc": "2024-01-08T03:00Z",
+            "max_target_ts_utc": "2025-01-30T23:30Z"
+          },
+          "val": {
+            "row_count": 2874,
+            "min_ts_utc": "2025-01-31T00:00Z",
+            "max_ts_utc": "2025-03-31T20:30Z",
+            "min_target_ts_utc": "2025-01-31T03:00Z",
+            "max_target_ts_utc": "2025-03-31T23:30Z"
+          },
+          "test": {
+            "row_count": 4368,
+            "min_ts_utc": "2025-04-01T00:00Z",
+            "max_ts_utc": "2025-06-30T23:30Z",
+            "min_target_ts_utc": "2025-04-01T03:00Z",
+            "max_target_ts_utc": "2025-07-01T02:30Z"
+          }
+        },
+        "6h": {
+          "train": {
+            "row_count": 18629,
+            "min_ts_utc": "2024-01-08T00:00Z",
+            "max_ts_utc": "2025-01-30T17:30Z",
+            "min_target_ts_utc": "2024-01-08T06:00Z",
+            "max_target_ts_utc": "2025-01-30T23:30Z"
+          },
+          "val": {
+            "row_count": 2868,
+            "min_ts_utc": "2025-01-31T00:00Z",
+            "max_ts_utc": "2025-03-31T17:30Z",
+            "min_target_ts_utc": "2025-01-31T06:00Z",
+            "max_target_ts_utc": "2025-03-31T23:30Z"
+          },
+          "test": {
+            "row_count": 4368,
+            "min_ts_utc": "2025-04-01T00:00Z",
+            "max_ts_utc": "2025-06-30T23:30Z",
+            "min_target_ts_utc": "2025-04-01T06:00Z",
+            "max_target_ts_utc": "2025-07-01T05:30Z"
+          }
+        },
+        "12h": {
+          "train": {
+            "row_count": 18617,
+            "min_ts_utc": "2024-01-08T00:00Z",
+            "max_ts_utc": "2025-01-30T11:30Z",
+            "min_target_ts_utc": "2024-01-08T12:00Z",
+            "max_target_ts_utc": "2025-01-30T23:30Z"
+          },
+          "val": {
+            "row_count": 2856,
+            "min_ts_utc": "2025-01-31T00:00Z",
+            "max_ts_utc": "2025-03-31T11:30Z",
+            "min_target_ts_utc": "2025-01-31T12:00Z",
+            "max_target_ts_utc": "2025-03-31T23:30Z"
+          },
+          "test": {
+            "row_count": 4368,
+            "min_ts_utc": "2025-04-01T00:00Z",
+            "max_ts_utc": "2025-06-30T23:30Z",
+            "min_target_ts_utc": "2025-04-01T12:00Z",
+            "max_target_ts_utc": "2025-07-01T11:30Z"
+          }
+        },
+        "24h": {
+          "train": {
+            "row_count": 18593,
+            "min_ts_utc": "2024-01-08T00:00Z",
+            "max_ts_utc": "2025-01-29T23:30Z",
+            "min_target_ts_utc": "2024-01-09T00:00Z",
+            "max_target_ts_utc": "2025-01-30T23:30Z"
+          },
+          "val": {
+            "row_count": 2832,
+            "min_ts_utc": "2025-01-31T00:00Z",
+            "max_ts_utc": "2025-03-30T23:30Z",
+            "min_target_ts_utc": "2025-02-01T00:00Z",
+            "max_target_ts_utc": "2025-03-31T23:30Z"
+          },
+          "test": {
+            "row_count": 4368,
+            "min_ts_utc": "2025-04-01T00:00Z",
+            "max_ts_utc": "2025-06-30T23:30Z",
+            "min_target_ts_utc": "2025-04-02T00:00Z",
+            "max_target_ts_utc": "2025-07-01T23:30Z"
+          }
+        }
+      }
+    },
+    "Q3_Summer": {
+      "train_start_utc": "2024-01-08T00:00Z",
+      "val_start_utc": "2025-05-02T00:00Z",
+      "val_end_utc": "2025-07-01T00:00Z",
+      "test_start_utc": "2025-07-01T00:00Z",
+      "test_end_utc": "2025-10-01T00:00Z",
+      "horizons": {
+        "1h": {
+          "train": {
+            "row_count": 23007,
+            "min_ts_utc": "2024-01-08T00:00Z",
+            "max_ts_utc": "2025-05-01T22:30Z",
+            "min_target_ts_utc": "2024-01-08T01:00Z",
+            "max_target_ts_utc": "2025-05-01T23:30Z"
+          },
+          "val": {
+            "row_count": 2878,
+            "min_ts_utc": "2025-05-02T00:00Z",
+            "max_ts_utc": "2025-06-30T22:30Z",
+            "min_target_ts_utc": "2025-05-02T01:00Z",
+            "max_target_ts_utc": "2025-06-30T23:30Z"
+          },
+          "test": {
+            "row_count": 4416,
+            "min_ts_utc": "2025-07-01T00:00Z",
+            "max_ts_utc": "2025-09-30T23:30Z",
+            "min_target_ts_utc": "2025-07-01T01:00Z",
+            "max_target_ts_utc": "2025-10-01T00:30Z"
+          }
+        },
+        "3h": {
+          "train": {
+            "row_count": 23003,
+            "min_ts_utc": "2024-01-08T00:00Z",
+            "max_ts_utc": "2025-05-01T20:30Z",
+            "min_target_ts_utc": "2024-01-08T03:00Z",
+            "max_target_ts_utc": "2025-05-01T23:30Z"
+          },
+          "val": {
+            "row_count": 2874,
+            "min_ts_utc": "2025-05-02T00:00Z",
+            "max_ts_utc": "2025-06-30T20:30Z",
+            "min_target_ts_utc": "2025-05-02T03:00Z",
+            "max_target_ts_utc": "2025-06-30T23:30Z"
+          },
+          "test": {
+            "row_count": 4416,
+            "min_ts_utc": "2025-07-01T00:00Z",
+            "max_ts_utc": "2025-09-30T23:30Z",
+            "min_target_ts_utc": "2025-07-01T03:00Z",
+            "max_target_ts_utc": "2025-10-01T02:30Z"
+          }
+        },
+        "6h": {
+          "train": {
+            "row_count": 22997,
+            "min_ts_utc": "2024-01-08T00:00Z",
+            "max_ts_utc": "2025-05-01T17:30Z",
+            "min_target_ts_utc": "2024-01-08T06:00Z",
+            "max_target_ts_utc": "2025-05-01T23:30Z"
+          },
+          "val": {
+            "row_count": 2868,
+            "min_ts_utc": "2025-05-02T00:00Z",
+            "max_ts_utc": "2025-06-30T17:30Z",
+            "min_target_ts_utc": "2025-05-02T06:00Z",
+            "max_target_ts_utc": "2025-06-30T23:30Z"
+          },
+          "test": {
+            "row_count": 4416,
+            "min_ts_utc": "2025-07-01T00:00Z",
+            "max_ts_utc": "2025-09-30T23:30Z",
+            "min_target_ts_utc": "2025-07-01T06:00Z",
+            "max_target_ts_utc": "2025-10-01T05:30Z"
+          }
+        },
+        "12h": {
+          "train": {
+            "row_count": 22985,
+            "min_ts_utc": "2024-01-08T00:00Z",
+            "max_ts_utc": "2025-05-01T11:30Z",
+            "min_target_ts_utc": "2024-01-08T12:00Z",
+            "max_target_ts_utc": "2025-05-01T23:30Z"
+          },
+          "val": {
+            "row_count": 2856,
+            "min_ts_utc": "2025-05-02T00:00Z",
+            "max_ts_utc": "2025-06-30T11:30Z",
+            "min_target_ts_utc": "2025-05-02T12:00Z",
+            "max_target_ts_utc": "2025-06-30T23:30Z"
+          },
+          "test": {
+            "row_count": 4416,
+            "min_ts_utc": "2025-07-01T00:00Z",
+            "max_ts_utc": "2025-09-30T23:30Z",
+            "min_target_ts_utc": "2025-07-01T12:00Z",
+            "max_target_ts_utc": "2025-10-01T11:30Z"
+          }
+        },
+        "24h": {
+          "train": {
+            "row_count": 22961,
+            "min_ts_utc": "2024-01-08T00:00Z",
+            "max_ts_utc": "2025-04-30T23:30Z",
+            "min_target_ts_utc": "2024-01-09T00:00Z",
+            "max_target_ts_utc": "2025-05-01T23:30Z"
+          },
+          "val": {
+            "row_count": 2832,
+            "min_ts_utc": "2025-05-02T00:00Z",
+            "max_ts_utc": "2025-06-29T23:30Z",
+            "min_target_ts_utc": "2025-05-03T00:00Z",
+            "max_target_ts_utc": "2025-06-30T23:30Z"
+          },
+          "test": {
+            "row_count": 4416,
+            "min_ts_utc": "2025-07-01T00:00Z",
+            "max_ts_utc": "2025-09-30T23:30Z",
+            "min_target_ts_utc": "2025-07-02T00:00Z",
+            "max_target_ts_utc": "2025-10-01T23:30Z"
+          }
+        }
+      }
+    },
+    "Q4_Autumn": {
+      "train_start_utc": "2024-01-08T00:00Z",
+      "val_start_utc": "2025-08-02T00:00Z",
+      "val_end_utc": "2025-10-01T00:00Z",
+      "test_start_utc": "2025-10-01T00:00Z",
+      "test_end_utc": "2026-01-01T00:00Z",
+      "horizons": {
+        "1h": {
+          "train": {
+            "row_count": 27423,
+            "min_ts_utc": "2024-01-08T00:00Z",
+            "max_ts_utc": "2025-08-01T22:30Z",
+            "min_target_ts_utc": "2024-01-08T01:00Z",
+            "max_target_ts_utc": "2025-08-01T23:30Z"
+          },
+          "val": {
+            "row_count": 2878,
+            "min_ts_utc": "2025-08-02T00:00Z",
+            "max_ts_utc": "2025-09-30T22:30Z",
+            "min_target_ts_utc": "2025-08-02T01:00Z",
+            "max_target_ts_utc": "2025-09-30T23:30Z"
+          },
+          "test": {
+            "row_count": 4414,
+            "min_ts_utc": "2025-10-01T00:00Z",
+            "max_ts_utc": "2025-12-31T22:30Z",
+            "min_target_ts_utc": "2025-10-01T01:00Z",
+            "max_target_ts_utc": "2025-12-31T23:30Z"
+          }
+        },
+        "3h": {
+          "train": {
+            "row_count": 27419,
+            "min_ts_utc": "2024-01-08T00:00Z",
+            "max_ts_utc": "2025-08-01T20:30Z",
+            "min_target_ts_utc": "2024-01-08T03:00Z",
+            "max_target_ts_utc": "2025-08-01T23:30Z"
+          },
+          "val": {
+            "row_count": 2874,
+            "min_ts_utc": "2025-08-02T00:00Z",
+            "max_ts_utc": "2025-09-30T20:30Z",
+            "min_target_ts_utc": "2025-08-02T03:00Z",
+            "max_target_ts_utc": "2025-09-30T23:30Z"
+          },
+          "test": {
+            "row_count": 4410,
+            "min_ts_utc": "2025-10-01T00:00Z",
+            "max_ts_utc": "2025-12-31T20:30Z",
+            "min_target_ts_utc": "2025-10-01T03:00Z",
+            "max_target_ts_utc": "2025-12-31T23:30Z"
+          }
+        },
+        "6h": {
+          "train": {
+            "row_count": 27413,
+            "min_ts_utc": "2024-01-08T00:00Z",
+            "max_ts_utc": "2025-08-01T17:30Z",
+            "min_target_ts_utc": "2024-01-08T06:00Z",
+            "max_target_ts_utc": "2025-08-01T23:30Z"
+          },
+          "val": {
+            "row_count": 2868,
+            "min_ts_utc": "2025-08-02T00:00Z",
+            "max_ts_utc": "2025-09-30T17:30Z",
+            "min_target_ts_utc": "2025-08-02T06:00Z",
+            "max_target_ts_utc": "2025-09-30T23:30Z"
+          },
+          "test": {
+            "row_count": 4404,
+            "min_ts_utc": "2025-10-01T00:00Z",
+            "max_ts_utc": "2025-12-31T17:30Z",
+            "min_target_ts_utc": "2025-10-01T06:00Z",
+            "max_target_ts_utc": "2025-12-31T23:30Z"
+          }
+        },
+        "12h": {
+          "train": {
+            "row_count": 27401,
+            "min_ts_utc": "2024-01-08T00:00Z",
+            "max_ts_utc": "2025-08-01T11:30Z",
+            "min_target_ts_utc": "2024-01-08T12:00Z",
+            "max_target_ts_utc": "2025-08-01T23:30Z"
+          },
+          "val": {
+            "row_count": 2856,
+            "min_ts_utc": "2025-08-02T00:00Z",
+            "max_ts_utc": "2025-09-30T11:30Z",
+            "min_target_ts_utc": "2025-08-02T12:00Z",
+            "max_target_ts_utc": "2025-09-30T23:30Z"
+          },
+          "test": {
+            "row_count": 4392,
+            "min_ts_utc": "2025-10-01T00:00Z",
+            "max_ts_utc": "2025-12-31T11:30Z",
+            "min_target_ts_utc": "2025-10-01T12:00Z",
+            "max_target_ts_utc": "2025-12-31T23:30Z"
+          }
+        },
+        "24h": {
+          "train": {
+            "row_count": 27377,
+            "min_ts_utc": "2024-01-08T00:00Z",
+            "max_ts_utc": "2025-07-31T23:30Z",
+            "min_target_ts_utc": "2024-01-09T00:00Z",
+            "max_target_ts_utc": "2025-08-01T23:30Z"
+          },
+          "val": {
+            "row_count": 2832,
+            "min_ts_utc": "2025-08-02T00:00Z",
+            "max_ts_utc": "2025-09-29T23:30Z",
+            "min_target_ts_utc": "2025-08-03T00:00Z",
+            "max_target_ts_utc": "2025-09-30T23:30Z"
+          },
+          "test": {
+            "row_count": 4368,
+            "min_ts_utc": "2025-10-01T00:00Z",
+            "max_ts_utc": "2025-12-30T23:30Z",
+            "min_target_ts_utc": "2025-10-02T00:00Z",
+            "max_target_ts_utc": "2025-12-31T23:30Z"
+          }
+        }
+      }
+    }
+  },
+  "feature_groups": {
+    "cyclical_time": [
+      "tod_sin",
+      "tod_cos",
+      "dow_sin",
+      "dow_cos",
+      "doy_sin",
+      "doy_cos",
+      "is_weekend"
+    ],
+    "past_lags": [
+      "lag_0",
+      "lag_1",
+      "lag_2",
+      "lag_6",
+      "lag_12",
+      "lag_24",
+      "lag_48",
+      "lag_96",
+      "lag_336"
+    ],
+    "causal_rolling": [
+      "roll_mean_3h",
+      "roll_std_3h",
+      "roll_min_3h",
+      "roll_max_3h",
+      "roll_mean_6h",
+      "roll_std_6h",
+      "roll_min_6h",
+      "roll_max_6h",
+      "roll_mean_12h",
+      "roll_std_12h",
+      "roll_min_12h",
+      "roll_max_12h",
+      "roll_mean_24h",
+      "roll_std_24h",
+      "roll_min_24h",
+      "roll_max_24h",
+      "roll_mean_168h",
+      "roll_std_168h",
+      "roll_min_168h",
+      "roll_max_168h"
+    ],
+    "first_order_deltas": [
+      "delta_1",
+      "delta_2",
+      "delta_6",
+      "delta_48",
+      "delta_336"
+    ],
+    "imputation_flags": [
+      "is_actual_missing",
+      "is_causal_imputed",
+      "steps_since_last_actual"
+    ]
+  },
+  "baseline_notes": {
+    "persistence": "Strictly causal persistence y_hat(t + h | t) = actual_causal_input(t).",
+    "seasonal_naive_24h": "Strictly causal 24h seasonal naive y_hat(t + h | t) = actual_causal_input(t + h - 24h). Note: at h = 24h, t + 24h - 24h = t, so seasonal_naive_24h coincides identically with persistence.",
+    "rolling_mean_24h": "Strictly causal 24h trailing rolling mean of actual_causal_input up to time t.",
+    "official_forecast_ref": "Exogenous weather-informed National Grid ESO official forecast aligned to target slot t + h; evaluated offline as an external upper-reference benchmark only and never used as a model feature."
+  },
+  "guardrails_status": {
+    "ast_security_gate": "verified",
+    "zero_leakage_suite": "verified",
+    "model_serialization_format": "lightgbm_native_txt",
+    "exogenous_forecast_excluded_from_features": true
+  }
+}

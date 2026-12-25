@@ -1,0 +1,31 @@
+{
+  "window_start_utc": "2024-01-01T00:00Z",
+  "window_end_utc": "2026-01-01T00:00Z",
+  "interval_minutes": 30,
+  "total_expected_slots": 35088,
+  "observed_actual_count": 35057,
+  "missing_actual_count": 31,
+  "missing_actual_pct": 0.088349,
+  "raw_null_actual_count": 0,
+  "missing_timestamp_count": 31,
+  "missing_official_forecast_count": 74,
+  "missing_official_forecast_pct": 0.210898,
+  "gap_count": 1,
+  "max_gap_slots": 31,
+  "max_gap_hours": 15.5,
+  "mean_gap_slots": 31.0,
+  "gap_length_histogram": {
+    "1": 0,
+    "2": 0,
+    "3_to_6": 0,
+    "gt_6": 1
+  },
+  "longest_gaps": [
+    {
+      "start_utc": "2024-06-11T23:00Z",
+      "end_utc": "2024-06-12T14:00Z",
+      "length_slots": 31,
+      "length_hours": 15.5
+    }
+  ]
+}

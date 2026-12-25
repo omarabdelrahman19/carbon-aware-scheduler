@@ -1,0 +1,14 @@
+{
+  "name": "Carbon-Aware LightGBM (Hardened Isolation)",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "containerUser": "appuser",
+  "remoteUser": "appuser",
+  "runArgs": [
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges:true"
+  ],
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached",
+  "workspaceFolder": "/workspace"
+}

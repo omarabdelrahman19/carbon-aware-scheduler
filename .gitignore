@@ -1,0 +1,60 @@
+# Python & Virtual Environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# Node / Frontend
+node_modules/
+dashboard/dist/
+
+# Forbidden / Binary ML Serialized Formats
+*.pkl
+*.pickle
+*.joblib
+*.sav
+*.h5
+*.pt
+*.pth
+*.onnx
+
+# Regenerable Parquet Datasets & Trained Model Artifacts
+# (Lightweight JSON manifests & paper_artifacts/ remain tracked for reproducibility)
+data/raw/*.parquet
+data/processed/*.parquet
+models_artifacts/*.txt
+
+# Secrets, Environment & Logs
+.env
+.env.*
+*.log
+logs/
+*.pem
+*.key
+*.crt
+
+# OS & Editor / IDE Files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# AI Agent Config / Cache Directories
+.antigravity/
+.claude/
+.cursor/
+.codex/
+.gemini/

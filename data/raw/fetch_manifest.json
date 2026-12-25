@@ -1,0 +1,14 @@
+{
+  "window_start_utc": "2024-01-01T00:00Z",
+  "window_end_utc": "2026-01-01T00:00Z",
+  "chunk_days": 14,
+  "chunk_count": 53,
+  "chunks_fetched_from_network": 53,
+  "chunks_loaded_from_cache": 0,
+  "raw_row_count": 35057,
+  "processed_row_count": 35088,
+  "processed_parquet_path": "carbon_intensity_processed.parquet",
+  "processed_parquet_sha256": "96f648ef85f832cb4f5306ec48fe116f2d4d964c43ff7e8cc1317a6681fba1a1",
+  "source_url_base": "https://api.carbonintensity.org.uk/",
+  "generated_at_utc": "2026-12-16T18:33:16Z"
+}

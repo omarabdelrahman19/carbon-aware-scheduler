@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'none'; script-src 'self'; object-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'self'; form-action 'none';"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>ISSUE 01 — UK Grid Carbon Editorial Study</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body data-season="Q2_Spring">
+    <header class="masthead">
+      <div class="masthead-inner">
+        <a href="#hero-section" class="masthead-brand">
+          <span class="brand-issue">ISSUE 01</span>
+          <span class="brand-sep" aria-hidden="true">/</span>
+          <span class="brand-name">UK GRID CARBON</span>
+        </a>
+
+        <nav class="chapter-rail" aria-label="Chapter Navigation">
+          <a href="#hero-section" class="chapter-rail-link" data-chapter="hero-section" data-active="true" aria-current="location">00 PORTAL</a>
+          <a href="#seasonal-morph-section" class="chapter-rail-link" data-chapter="seasonal-morph-section" data-active="false">01 SEASONS</a>
+          <a href="#playground-section" class="chapter-rail-link" data-chapter="playground-section" data-active="false">02 SCHEDULER</a>
+          <a href="#matrix-section" class="chapter-rail-link" data-chapter="matrix-section" data-active="false">03 MATRIX</a>
+          <a href="#inspector-section" class="chapter-rail-link" data-chapter="inspector-section" data-active="false">04 RIGOR</a>
+        </nav>
+
+        <div class="masthead-actions">
+          <span id="masthead-season-code" class="mono-meta">02 / 04 &middot; SPRING</span>
+          <div id="spec-btn-mount"></div>
+        </div>
+      </div>
+
+      <svg
+        id="scroll-progress-svg"
+        class="scroll-progress-svg"
+        viewBox="0 0 1000 1"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <rect id="scroll-progress-rect" class="scroll-progress-rect" x="0" y="0" width="0" height="1" />
+      </svg>
+    </header>
+
+    <section id="hero-section" class="hero-gallery" aria-label="Centered Semicircular Seasonal Portal">
+      <div id="hero-top-mount" class="hero-top-bar"></div>
+
+      <div class="hero-monument-stage">
+        <div id="prev-arrow-mount" class="edge-arrow-slot is-left"></div>
+
+        <div class="arch-sundial-unit">
+          <div id="portal-frame" class="arch-portal-shell">
+            <svg id="arch-rim-svg" class="arch-rim-svg" viewBox="0 0 680 340" aria-hidden="true"></svg>
+            <div class="arch-viewport">
+              <canvas id="seasonal-canvas" class="portal-canvas" aria-hidden="true"></canvas>
+            </div>
+          </div>
+          <div id="hero-dock-mount" class="hero-horizon-row"></div>
+        </div>
+
+        <div id="next-arrow-mount" class="edge-arrow-slot is-right"></div>
+      </div>
+
+      <div id="hero-strip-mount" class="hero-strip-wrap"></div>
+    </section>
+
+    <main class="editorial-flow">
+      <section
+        id="seasonal-morph-section"
+        class="chapter-band"
+        data-revealed="false"
+        aria-label="Chapter 01 Seasonal Dynamics"
+      ></section>
+      <section
+        id="playground-section"
+        class="chapter-band"
+        data-revealed="false"
+        aria-label="Chapter 02 Batch Scheduling Instrument"
+      ></section>
+      <section
+        id="matrix-section"
+        class="chapter-band"
+        data-revealed="false"
+        aria-label="Chapter 03 Twelve-Configuration Performance Matrix"
+      ></section>
+      <section
+        id="inspector-section"
+        class="chapter-band"
+        data-revealed="false"
+        aria-label="Chapter 04 Forecast Rigor and Tail Regret"
+      ></section>
+    </main>
+
+    <footer class="colophon">
+      <div class="colophon-inner">
+        <span>ISSUE 01 // UK NATIONAL GRID ESO CARBON INTENSITY STUDY &middot; 2024–2025</span>
+        <span>35,088 HALF-HOUR OBSERVATIONS &middot; 20 SEASONAL LIGHTGBM MODELS &middot; CAUSAL SLA SIMULATION</span>
+      </div>
+    </footer>
+
+    <div id="drawer-backdrop" class="sheet-backdrop" hidden></div>
+    <aside
+      id="integrity-drawer"
+      class="spec-sheet"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="drawer-title"
+      hidden
+    ></aside>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
