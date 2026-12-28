@@ -30,6 +30,7 @@ from research_core.simulation.scheduler import (
     compute_regret_correlation,
     select_optimal_slot,
     simulate_configuration,
+    validate_duration_and_slack_hours,
 )
 
 
@@ -321,3 +322,186 @@ def test_carbon_advisor_live_uses_only_allowlisted_url(
     assert rec["mode"] == "live"
     assert rec["model_fold"] == "Q4_Autumn"
     assert 0.0 <= rec["delay_hours"] <= 12.0
+
+
+def test_schedule_bounds_valid_boundaries(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Verify exact valid boundary values for duration (1, 12) and slack (0, 24)."""
+    traj = np.linspace(200.0, 100.0, 100, dtype=np.float64)
+    assert select_optimal_slot(traj, duration_slots=2, slack_slots=0) == 0
+    assert select_optimal_slot(traj, duration_slots=24, slack_slots=0) == 0
+    assert select_optimal_slot(traj, duration_slots=2, slack_slots=48) == 48
+    assert select_optimal_slot(traj, duration_slots=24, slack_slots=48) == 48
+
+    df = _make_synthetic_test_predictions(periods=120)
+    for dur_h in (1, 12):
+        for slk_h in (0, 24):
+            res = choose_policy_slots_for_arrivals(
+                df, duration_hours=dur_h, slack_hours=slk_h
+            )
+            if slk_h == 0:
+                for pol_slots in res["slots"].values():
+                    assert np.all(pol_slots == 0)
+
+    processed_path, models_dir = _create_synthetic_advisor_env(tmp_path)
+    monkeypatch.setattr(carbon_advisor, "PROCESSED_PARQUET_PATH", processed_path)
+    monkeypatch.setattr(carbon_advisor, "MODELS_DIR", models_dir)
+
+    for dur_h in (1, 12):
+        for slk_h in (0, 24):
+            rec = carbon_advisor.recommend_schedule_offline(
+                duration_hours=dur_h,
+                slack_hours=slk_h,
+                power_watts=250.0,
+                at_utc="2025-01-12T12:00Z",
+                processed_path=processed_path,
+                models_dir=models_dir,
+            )
+            assert rec["duration_hours"] == dur_h
+            assert rec["slack_hours"] == slk_h
+            if slk_h == 0:
+                assert rec["delay_hours"] == 0.0
+                assert rec["estimated_co2_saved_grams"] == 0.0
+
+            rc = carbon_advisor.main(
+                [
+                    "--mode",
+                    "offline",
+                    "--duration",
+                    str(dur_h),
+                    "--slack",
+                    str(slk_h),
+                    "--at",
+                    "2025-01-12T12:00Z",
+                    "--json",
+                ]
+            )
+            assert rc == 0
+            cli_out = json.loads(capsys.readouterr().out)
+            assert cli_out["duration_hours"] == dur_h
+            assert cli_out["slack_hours"] == slk_h
+            if slk_h == 0:
+                assert cli_out["delay_hours"] == 0.0
+                assert cli_out["estimated_co2_saved_grams"] == 0.0
+
+
+def test_schedule_bounds_rejects_invalid_inputs(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Verify out-of-range, negative, boolean, non-integer, and non-finite inputs fail."""
+    invalid_durations: tuple[Any, ...] = (
+        0,
+        -1,
+        13,
+        True,
+        False,
+        float("nan"),
+        float("inf"),
+        float("-inf"),
+        1.5,
+        "2",
+        None,
+    )
+    invalid_slacks: tuple[Any, ...] = (
+        -1,
+        25,
+        True,
+        False,
+        float("nan"),
+        float("inf"),
+        float("-inf"),
+        0.5,
+        "4",
+        None,
+    )
+    invalid_powers: tuple[Any, ...] = (
+        0.0,
+        -10.0,
+        True,
+        False,
+        float("nan"),
+        float("inf"),
+        float("-inf"),
+        "100",
+        None,
+    )
+
+    for bad_dur in invalid_durations:
+        with pytest.raises(ValueError):
+            validate_duration_and_slack_hours(bad_dur, 12)
+        with pytest.raises(ValueError):
+            carbon_advisor.validate_schedule_inputs(bad_dur, 12, 250.0)
+
+    for bad_slk in invalid_slacks:
+        with pytest.raises(ValueError):
+            validate_duration_and_slack_hours(2, bad_slk)
+        with pytest.raises(ValueError):
+            carbon_advisor.validate_schedule_inputs(2, bad_slk, 250.0)
+
+    for bad_pwr in invalid_powers:
+        with pytest.raises(ValueError):
+            carbon_advisor.validate_schedule_inputs(2, 12, bad_pwr)
+
+    traj = np.full(80, 150.0, dtype=np.float64)
+    for bad_dur_slots in (0, 1, -2, 25, True, False, float("nan"), float("inf")):
+        with pytest.raises(ValueError):
+            select_optimal_slot(traj, bad_dur_slots, 4)  # type: ignore[arg-type]
+    for bad_slk_slots in (-1, 49, True, False, float("nan"), float("inf")):
+        with pytest.raises(ValueError):
+            select_optimal_slot(traj, 4, bad_slk_slots)  # type: ignore[arg-type]
+
+    for bad_val in (np.nan, np.inf, -np.inf):
+        bad_traj = traj.copy()
+        bad_traj[2] = bad_val
+        with pytest.raises(ValueError, match="finite"):
+            select_optimal_slot(bad_traj, 4, 4)
+
+    df = _make_synthetic_test_predictions(periods=120)
+    for bad_dur in (0, -1, 13, True, False, float("nan")):
+        with pytest.raises(ValueError):
+            choose_policy_slots_for_arrivals(df, bad_dur, 12)  # type: ignore[arg-type]
+    for bad_slk in (-1, 25, True, False, float("inf")):
+        with pytest.raises(ValueError):
+            choose_policy_slots_for_arrivals(df, 2, bad_slk)  # type: ignore[arg-type]
+
+    processed_path, models_dir = _create_synthetic_advisor_env(tmp_path)
+    monkeypatch.setattr(carbon_advisor, "PROCESSED_PARQUET_PATH", processed_path)
+    monkeypatch.setattr(carbon_advisor, "MODELS_DIR", models_dir)
+
+    with pytest.raises(ValueError):
+        carbon_advisor.recommend_schedule_offline(
+            duration_hours=True,  # type: ignore[arg-type]
+            slack_hours=12,
+            power_watts=250.0,
+            processed_path=processed_path,
+            models_dir=models_dir,
+        )
+    with pytest.raises(ValueError):
+        carbon_advisor.recommend_schedule_offline(
+            duration_hours=2,
+            slack_hours=25,
+            power_watts=250.0,
+            processed_path=processed_path,
+            models_dir=models_dir,
+        )
+    with pytest.raises(ValueError):
+        carbon_advisor.recommend_schedule_offline(
+            duration_hours=2,
+            slack_hours=12,
+            power_watts=float("nan"),
+            processed_path=processed_path,
+            models_dir=models_dir,
+        )
+
+    for bad_argv in (
+        ["--mode", "offline", "--duration", "0", "--slack", "12"],
+        ["--mode", "offline", "--duration", "13", "--slack", "12"],
+        ["--mode", "offline", "--duration", "2", "--slack", "-1"],
+        ["--mode", "offline", "--duration", "2", "--slack", "25"],
+        ["--mode", "offline", "--duration", "2", "--slack", "12", "--power-watts", "0"],
+        ["--mode", "offline", "--duration", "2", "--slack", "12", "--power-watts", "nan"],
+        ["--mode", "offline", "--duration", "2", "--slack", "12", "--power-watts", "inf"],
+    ):
+        with pytest.raises(ValueError):
+            carbon_advisor.main(bad_argv)
