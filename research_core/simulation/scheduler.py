@@ -26,6 +26,14 @@ from research_core.schemas import validate_simulation_artifact, write_validated_
 
 ANCHOR_HOURS: Final[tuple[int, ...]] = (0, 1, 3, 6, 12, 24)
 ANCHOR_STEPS: Final[tuple[int, ...]] = tuple(h * 2 for h in ANCHOR_HOURS)
+MIN_DURATION_HOURS: Final[int] = 1
+MAX_DURATION_HOURS: Final[int] = 12
+MIN_SLACK_HOURS: Final[int] = 0
+MAX_SLACK_HOURS: Final[int] = 24
+MIN_DURATION_SLOTS: Final[int] = MIN_DURATION_HOURS * 2
+MAX_DURATION_SLOTS: Final[int] = MAX_DURATION_HOURS * 2
+MIN_SLACK_SLOTS: Final[int] = MIN_SLACK_HOURS * 2
+MAX_SLACK_SLOTS: Final[int] = MAX_SLACK_HOURS * 2
 POLICIES: Final[tuple[str, ...]] = (
     "immediate",
     "baseline_forecast",
@@ -80,17 +88,66 @@ def build_piecewise_linear_trajectory(
     raise ValueError(f"anchors must be 1D or 2D, got shape {arr.shape}")
 
 
+def _validate_bounded_int(
+    value: Any, name: str, min_val: int, max_val: int
+) -> int:
+    """Validate that value is a non-boolean finite integer within [min_val, max_val]."""
+    if isinstance(value, bool):
+        raise ValueError(
+            f"{name} must be an integer between {min_val} and {max_val}, got bool"
+        )
+    if isinstance(value, (float, np.floating)):
+        if not math.isfinite(float(value)):
+            raise ValueError(
+                f"{name} must be a finite integer between {min_val} and {max_val}, got {value!r}"
+            )
+        raise ValueError(
+            f"{name} must be an integer between {min_val} and {max_val}, got float {value!r}"
+        )
+    if not isinstance(value, (int, np.integer)):
+        raise ValueError(
+            f"{name} must be an integer between {min_val} and {max_val}, got {type(value).__name__}"
+        )
+    int_val = int(value)
+    if int_val < min_val or int_val > max_val:
+        raise ValueError(
+            f"{name} must be between {min_val} and {max_val}, got {int_val}"
+        )
+    return int_val
+
+
+def validate_duration_and_slack_hours(
+    duration_hours: Any, slack_hours: Any
+) -> tuple[int, int]:
+    """Validate scheduling duration (1-12h) and SLA slack (0-24h)."""
+    dur = _validate_bounded_int(
+        duration_hours, "duration_hours", MIN_DURATION_HOURS, MAX_DURATION_HOURS
+    )
+    slk = _validate_bounded_int(
+        slack_hours, "slack_hours", MIN_SLACK_HOURS, MAX_SLACK_HOURS
+    )
+    return dur, slk
+
+
 def select_optimal_slot(
     trajectory: np.ndarray, duration_slots: int, slack_slots: int
 ) -> int:
     """Select earliest delay offset delta in [0, slack_slots] minimizing duration-window mean."""
-    if duration_slots <= 0 or slack_slots < 0:
-        raise ValueError("duration_slots must be > 0 and slack_slots must be >= 0")
+    duration_slots = _validate_bounded_int(
+        duration_slots, "duration_slots", MIN_DURATION_SLOTS, MAX_DURATION_SLOTS
+    )
+    slack_slots = _validate_bounded_int(
+        slack_slots, "slack_slots", MIN_SLACK_SLOTS, MAX_SLACK_SLOTS
+    )
     traj = np.asarray(trajectory, dtype=np.float64)
     required = slack_slots + duration_slots
     if traj.ndim != 1 or len(traj) < required:
         raise ValueError(
             f"Expected 1D trajectory of length >= {required}, got shape {traj.shape}"
+        )
+    if not np.all(np.isfinite(traj[:required])):
+        raise ValueError(
+            "trajectory must contain only finite values within the candidate window"
         )
     csum = np.concatenate(([0.0], np.cumsum(traj[:required])))
     window_means = (csum[duration_slots:] - csum[:-duration_slots]) / float(
@@ -119,6 +176,9 @@ def _extract_evaluable_arrivals(
     slack_hours: int,
 ) -> dict[str, Any]:
     """Extract evaluable arrivals and causal t_0 anchor matrices without future leakage."""
+    duration_hours, slack_hours = validate_duration_and_slack_hours(
+        duration_hours, slack_hours
+    )
     duration_slots = duration_hours * 2
     slack_slots = slack_hours * 2
     total_steps = slack_slots + duration_slots
