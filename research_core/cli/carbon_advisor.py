@@ -76,7 +76,7 @@ def predict_anchors_with_txt_models(
     feature_row: pd.DataFrame,
     fold_name: str,
     *,
-    models_dir: Path = MODELS_DIR,
+    models_dir: Path | None = None,
 ) -> list[float]:
     """Predict [actual_t0, 1h, 3h, 6h, 12h, 24h] intensity anchors using native .txt boosters."""
     if len(feature_row) != 1:
@@ -85,12 +85,13 @@ def predict_anchors_with_txt_models(
     if not np.isfinite(actual_t0):
         raise ValueError("Reference timestamp must have a finite actual_gco2_kwh value")
 
+    resolved_models_dir = MODELS_DIR if models_dir is None else models_dir
     x_row = np.ascontiguousarray(
         feature_row[list(ALL_FEATURE_COLUMNS)].to_numpy(dtype=np.float64)
     )
     anchors = [actual_t0]
     for horizon_h in HORIZONS_HOURS:
-        model_path = models_dir / f"lgbm_{fold_name}_h{horizon_h}h.txt"
+        model_path = resolved_models_dir / f"lgbm_{fold_name}_h{horizon_h}h.txt"
         if not model_path.exists():
             raise FileNotFoundError(
                 f"LightGBM native model not found at '{model_path}'. Run --phase 3 first."
@@ -132,19 +133,20 @@ def _compute_recommendation_from_history(
     power_watts: float,
     preset_name: str,
     mode: str,
-    models_dir: Path,
+    models_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Build causal features from history_df and optimize start slot for ref_idx."""
     duration_hours, slack_hours, power_watts = validate_schedule_inputs(
         duration_hours, slack_hours, power_watts
     )
+    resolved_models_dir = MODELS_DIR if models_dir is None else models_dir
     features_df = build_causal_features_and_targets(history_df)
     ref_row = features_df.iloc[[ref_idx]]
     ref_ts = pd.Timestamp(ref_row[TIMESTAMP_COL].iloc[0])
     fold_name = select_causal_model_fold(ref_ts)
 
     anchors = predict_anchors_with_txt_models(
-        ref_row, fold_name, models_dir=models_dir
+        ref_row, fold_name, models_dir=resolved_models_dir
     )
     duration_slots = duration_hours * 2
     slack_slots = slack_hours * 2
@@ -207,19 +209,23 @@ def recommend_schedule_offline(
     power_watts: float,
     preset_name: str = "custom",
     at_utc: str | None = None,
-    processed_path: Path = PROCESSED_PARQUET_PATH,
-    models_dir: Path = MODELS_DIR,
+    processed_path: Path | None = None,
+    models_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Recommend lowest-carbon start window strictly from local cached data + .txt models."""
     duration_hours, slack_hours, power_watts = validate_schedule_inputs(
         duration_hours, slack_hours, power_watts
     )
-    if not processed_path.exists():
+    resolved_processed_path = (
+        PROCESSED_PARQUET_PATH if processed_path is None else processed_path
+    )
+    resolved_models_dir = MODELS_DIR if models_dir is None else models_dir
+    if not resolved_processed_path.exists():
         raise FileNotFoundError(
-            f"Processed Parquet not found at '{processed_path}'. Run --phase 1 first."
+            f"Processed Parquet not found at '{resolved_processed_path}'. Run --phase 1 first."
         )
 
-    df = pd.read_parquet(processed_path)
+    df = pd.read_parquet(resolved_processed_path)
     df[TIMESTAMP_COL] = pd.to_datetime(df[TIMESTAMP_COL], utc=True)
     df = df.sort_values(TIMESTAMP_COL).reset_index(drop=True)
 
@@ -243,7 +249,7 @@ def recommend_schedule_offline(
         power_watts=power_watts,
         preset_name=preset_name,
         mode="offline",
-        models_dir=models_dir,
+        models_dir=resolved_models_dir,
     )
 
 
@@ -254,12 +260,13 @@ def recommend_schedule_live(
     power_watts: float,
     preset_name: str = "custom",
     now_utc: datetime | None = None,
-    models_dir: Path = MODELS_DIR,
+    models_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Fetch trailing 8 days via allowlisted UK Carbon Intensity API and schedule causally."""
     duration_hours, slack_hours, power_watts = validate_schedule_inputs(
         duration_hours, slack_hours, power_watts
     )
+    resolved_models_dir = MODELS_DIR if models_dir is None else models_dir
     ref_now = (now_utc or datetime.now(timezone.utc)).astimezone(timezone.utc)
     floored_min = 30 if ref_now.minute >= 30 else 0
     grid_now = ref_now.replace(minute=floored_min, second=0, microsecond=0)
@@ -294,7 +301,7 @@ def recommend_schedule_live(
         power_watts=power_watts,
         preset_name=preset_name,
         mode="live",
-        models_dir=models_dir,
+        models_dir=resolved_models_dir,
     )
 
 
