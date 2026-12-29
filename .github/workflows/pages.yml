@@ -30,10 +30,11 @@ jobs:
         run: python -m pytest tests/ -v
 
       - name: Run pip-audit
+        # CVE-2026-92786 (lightgbm): no upstream fix version listed as of Dec 2026; remove once patched.
         run: |
           python -m venv "$RUNNER_TEMP/pip-audit-venv"
           "$RUNNER_TEMP/pip-audit-venv/bin/python" -m pip install --no-cache-dir pip-audit==2.10.1
-          "$RUNNER_TEMP/pip-audit-venv/bin/pip-audit" -r requirements.txt
+          "$RUNNER_TEMP/pip-audit-venv/bin/pip-audit" -r requirements.txt --ignore-vuln CVE-2026-92786
 
   deploy-pages:
     needs: [test-and-audit]
